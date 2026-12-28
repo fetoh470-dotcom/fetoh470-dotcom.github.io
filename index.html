@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>افعلها بنفسك</title>
+<style>
+:root{color-scheme:light;--bg:#fff8e8;--card:#fff;--ink:#14213d;--acc:#f4b400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f172a;--card:#1b2743;--ink:#f5f1e6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--card:#1b2743;--ink:#f5f1e6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.9}
+main{max-width:34rem;margin:auto;padding:1rem}
+header{text-align:center;padding:1.5rem 0}
+h1{margin:0;font-size:2.2rem}
+header p{margin:.3rem 0}
+.bar{width:5rem;height:.4rem;background:var(--acc);margin:auto;border-radius:1rem}
+details{background:var(--card);border-radius:1rem;padding:1rem;margin-bottom:1rem;border-inline-start:.4rem solid var(--acc)}
+summary{font-weight:700;font-size:1.15rem;cursor:pointer}
+footer{text-align:center;padding:1rem}
+.b{display:inline-block;background:var(--acc);color:#14213d;border:0;border-radius:2rem;padding:.45rem 1rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:.2rem}
+nav{text-align:center}label{display:block;font-weight:700;margin-top:.5rem}
+.c{background:var(--card);border-radius:1rem;padding:.2rem 1rem;margin-bottom:.7rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>افعلها بنفسك 💡</h1><div class="bar"></div><p>اختراعات وأفكار من حاجات في بيتك. اختار مشروع ويلا بينا.</p></header>
+
+<nav><a class="b" href="#projects">المشاريع</a><a class="b" href="#plan">الخطة</a><a class="b" href="#rules">نصايح</a><button class="b" id="m">◐ ليلي/نهاري</button></nav>
+<h2 id="plan">خطتك من الصفر</h2>
+<div class="c"><p>1. جهّز عدّتك: مقص، صمغ، مسطرة، قلم.<br>2. ابدأ بمشروع سهل.<br>3. جرّبه وعدّل فيه.<br>4. صوّره وورّيه لأصحابك.</p></div>
+<h2 id="projects">المشاريع</h2>
+<p id="n" aria-live="polite"></p>
+<details open><summary>🔊 سماعة موبايل من غير كهربا</summary>
+<p>الأدوات: رول كرتون مناديل مطبخ، كوبايتين ورق، قلم، مقص.</p>
+<ol><li>ارسم دايرة على جنب كل كوباية على قد طرف الرول.</li><li>قص الدايرتين بالراحة.</li><li>افتح في نص الرول فتحة على قد أسفل الموبايل.</li><li>ركّب طرفين الرول في الكوبايتين.</li><li>حط الموبايل في الفتحة وشغّل.</li></ol><label><input type="checkbox" class="d"> عملت المشروع ده</label></details>
+
+<details><summary>📱 حامل موبايل من رول كرتون</summary>
+<p>الأدوات: رول كرتون، دبوسين ورق (بتوع اللوحة)، مقص.</p>
+<ol><li>افتح في الرول فتحة على قد الموبايل.</li><li>ثبّت دبوسين من تحت كأنهم رجلين.</li><li>حط الموبايل واتأكد إنه ثابت.</li></ol><label><input type="checkbox" class="d"> عملت المشروع ده</label></details>
+
+<details><summary>✏️ منظّم مكتب</summary>
+<p>الأدوات: 3 رولات كرتون، غطا علبة جزمة، صمغ.</p>
+<ol><li>قص الرولات بأطوال مختلفة.</li><li>الزقها واقفة جوه الغطا.</li><li>سيبها تنشف وحط أقلامك.</li></ol><label><input type="checkbox" class="d"> عملت المشروع ده</label></details>
+
+<h2 id="rules">إزاي تتعلم صح</h2>
+<div class="c"><p>✂️ خلي بالك من المقص، ولو صغير اطلب مساعدة حد كبير.<br>📏 قيس قبل ما تقص.<br>♻️ استخدم الحاجات اللي في البيت الأول.<br>🔁 لو ما ظبطش من أول مرة، جرّب تاني.</p></div>
+<footer>تابع "افعلها بنفسك"، وقولّنا تحب نعمل إيه المرة الجاية.<br><strong>إعداد: أحمد فتوح</strong></footer>
+</main>
+<script>
+const b=[...document.querySelectorAll('.d')];let s=[];
+try{s=JSON.parse(localStorage.getItem('done'))||[]}catch(e){}
+function u(){document.getElementById('n').textContent='خلّصت '+b.filter(x=>x.checked).length+' من '+b.length}
+b.forEach((x,i)=>{x.checked=!!s[i];x.onchange=()=>{u();try{localStorage.setItem('done',JSON.stringify(b.map(y=>y.checked)))}catch(e){}}});u();
+document.getElementById('m').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};
+</script>
+</body>
+</html>
