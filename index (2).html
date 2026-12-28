@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>افعلها بنفسك</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6ff;--card:#fff;--ink:#14213d;--blue:#2b55f5;--y:#f4b400}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1326;--card:#19223d;--ink:#eef0f8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1326;--card:#19223d;--ink:#eef0f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.8}
+main{max-width:36rem;margin:auto;padding:1rem}h1{font-size:2rem;line-height:1.5}
+.card{background:var(--card);border-radius:1rem;padding:1rem;margin-bottom:.9rem;box-shadow:0 2px 10px #0001}
+.b{background:var(--blue);color:#fff;border:0;border-radius:2rem;padding:.5rem 1.1rem;font:inherit;font-weight:700;text-decoration:none;display:inline-block;margin:.2rem;cursor:pointer}
+.on{background:var(--y);color:#14213d}
+input[type=search]{width:100%;padding:.7rem 1rem;border-radius:2rem;border:2px solid var(--blue);font:inherit;background:var(--card);color:var(--ink)}
+summary{font-weight:700;font-size:1.1rem;cursor:pointer}
+#start{text-align:center}.g{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.g .card{margin:0}
+[hidden]{display:none!important}
+</style></head><body><main>
+
+<section id="start">
+<h1>كل اللي محتاجه علشان تعملها بنفسك 💡</h1>
+<p>مشاريع، فيديوهات، امتحان، وتحديات. مجاني وبالعربي.</p>
+<div class="g"><div class="card">🧭<br>خطة من الصفر</div><div class="card">🔎<br>بحث وأقسام</div><div class="card">▶<br>فيديوهات</div><div class="card">📝<br>امتحان</div><div class="card">🏆<br>تحديات</div><div class="card">📈<br>متابعة تقدمك</div></div>
+<p><button class="b on" id="go">ابدأ ←</button></p>
+</section>
+
+<section id="app" hidden>
+<h1>افعلها بنفسك</h1>
+<p><a class="b" href="#plan">الخطة</a><a class="b" href="#pr">المشاريع</a><a class="b" href="#quiz">الامتحان</a><a class="b" href="#ch">التحديات</a><button class="b" id="mode">◐</button></p>
+<h2 id="plan">خطتك من الصفر</h2>
+<div class="card">1. جهّز عدّتك: مقص ومسطرة وقلم وصمغ.<br>2. ابدأ بمشروع سهل.<br>3. جرّبه وعدّل فيه.<br>4. صوّره وشاركه.</div>
+<h2 id="pr">المشاريع</h2>
+<input type="search" id="q" placeholder="دوّر على مشروع..." aria-label="بحث">
+<p id="cats"></p><p id="prog"></p><div id="list"></div>
+<h2 id="quiz">اختبر نفسك</h2><div id="qz"></div><p id="score"></p>
+<h2 id="ch">تحديات</h2>
+<div class="card">🥉 اعمل أي مشروع وصوّره.<br>🥈 غيّر في السماعة وشوف أنهي شكل صوته أعلى.<br>🥇 اخترع حاجة جديدة من رول كرتون.</div>
+<p style="text-align:center">تابع "افعلها بنفسك"<br><a class="b" target="_blank" rel="noopener" href="https://youtube.com/channel/UCcKDLXLbReEf2hLgkaExOaQ">▶ يوتيوب</a><a class="b" target="_blank" rel="noopener" href="https://www.tiktok.com/@ef3lha.bnfsk">♪ تيك توك</a><br><strong>إعداد: مريم فتوح</strong></p>
+</section>
+</main>
+<script>
+const P=[
+["🔊 سماعة موبايل","صوت","سهل","رول كرتون، كوبايتين ورق، قلم، مقص",["ارسم دايرة على جنب كل كوباية على قد الرول","قص الدايرتين","افتح فتحة في نص الرول على قد الموبايل","ركّب الرول في الكوبايتين","حط الموبايل وشغّل"]],
+["📱 حامل موبايل","مكتب","سهل","رول كرتون، دبوسين ورق، مقص",["افتح فتحة على قد الموبايل","ثبّت الدبوسين من تحت كرجلين","حط الموبايل واتأكد إنه ثابت"]],
+["✏️ منظّم مكتب","مكتب","سهل","3 رولات، غطا علبة جزمة، صمغ",["قص الرولات بأطوال مختلفة","الزقها واقفة في الغطا","سيبها تنشف"]],
+["🎈 عربية بالبالونة","ألعاب","متوسط","إزازة بلاستيك، 4 أغطية، شاليموهين، سيخين خشب، بالونة، لزق",["اطلب من حد كبير يخرم الأغطية","دخّل السيخ في الشاليمو وركّب غطا في كل طرف","الزق الشاليموهين تحت الإزازة","اربط البالونة على شاليمو تالت والزقه فوق","انفخ وسيبها تمشي"]],
+["📽️ بروجيكتور موبايل","صوت","متوسط","علبة جزمة، عدسة مكبّرة، مقص، لزق",["اطلب من حد كبير يقص فتحة على قد العدسة","الزق العدسة في الفتحة","حط الموبايل جوه والصورة مقلوبة","قرّب وبعّد لحد ما توضح على الحيطة في أوضة ضلمة","ماتسيبش العدسة في الشمس علشان ممكن تولّع"]]];
+const Q=[["إيه اللي بيعلّي صوت الموبايل في السماعة؟",["الرول والكوبايات بيوجّهوا الصوت","الكهربا","الصمغ"],0],["قبل ما تقص، تعمل إيه؟",["تقص على طول","تقيس وتعلّم","تلزق"],1],["صورة بروجيكتور العدسة بتطلع إزاي؟",["عادية","من غير ألوان","مقلوبة"],2]];
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=load('done2',{}),cat='الكل';
+function draw(){
+ const s=$('q').value.trim();$('list').innerHTML='';
+ P.filter(p=>(cat==='الكل'||p[1]===cat)&&p[0].includes(s)).forEach(p=>{
+  const d=document.createElement('details');d.className='card';
+  d.innerHTML=`<summary>${p[0]} · ${p[2]}</summary><p>الأدوات: ${p[3]}</p><ol>${p[4].map(x=>`<li>${x}</li>`).join('')}</ol><a class="b" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent('طريقة عمل '+p[0].slice(p[0].indexOf(' ')+1)+' من الكرتون')}">▶ فيديوهات</a><label> <input type="checkbox"> عملته</label>`;
+  const c=d.querySelector('input');c.checked=!!done[p[0]];c.onchange=()=>{done[p[0]]=c.checked;save('done2',done);count()};
+  $('list').append(d)});
+ if(!$('list').children.length)$('list').textContent='مفيش مشروع بالاسم ده.';
+}
+function count(){$('prog').textContent=`خلّصت ${P.filter(p=>done[p[0]]).length} من ${P.length}`}
+['الكل',...new Set(P.map(p=>p[1]))].forEach(n=>{const b=document.createElement('button');b.className='b'+(n===cat?' on':'');b.textContent=n;b.onclick=()=>{cat=n;[...$('cats').children].forEach(x=>x.classList.toggle('on',x===b));draw()};$('cats').append(b)});
+const got={};
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='card';d.textContent=q[0];const r=document.createElement('p');
+ q[1].forEach((a,j)=>{const b=document.createElement('button');b.className='b';b.textContent=a;b.onclick=()=>{got[i]=j===q[2];r.textContent=got[i]?'✅ صح':'❌ حاول تاني';$('score').textContent=`نتيجتك: ${Object.values(got).filter(Boolean).length} من ${Q.length}`};d.append(document.createElement('br'),b)});
+ d.append(r);$('qz').append(d)});
+$('q').oninput=draw;draw();count();
+$('go').onclick=()=>{$('start').hidden=true;$('app').hidden=false;scrollTo(0,0)};
+$('mode').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};
+</script></body></html>
